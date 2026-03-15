@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox: Bài Học Cạm Bẫy</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Nunito', sans-serif; background-color: #f0f9ff; }
+        
+        /* Code Styles */
+        .code-container { background-color: #1e1e1e; color: #d4d4d4; font-family: 'Fira Code', monospace; font-size: 14px; line-height: 1.6; border-radius: 8px; padding: 15px; overflow-x: auto; }
+        .c-key { color: #cc78d6; font-weight: bold; } 
+        .c-func { color: #dcdcaa; } 
+        .c-str { color: #ce9178; } 
+        .c-com { color: #6a9955; font-style: italic; } 
+        .c-num { color: #b5cea8; }
+
+        .trap-card {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background-color: #3b82f6;
+            color: white;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .guide-box {
+            background: #e0f2fe;
+            border: 2px dashed #3b82f6;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .definition-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #6366f1;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .advanced-badge {
+            background: linear-gradient(to right, #7c3aed, #db2777);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 9999px;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <nav class="bg-blue-600 text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-skull-crossbones text-2xl"></i>
+                <h1 class="text-xl font-bold" id="nav-title">Lập Trình Cạm Bẫy Roblox</h1>
+            </div>
+            <button onclick="toggleLang()" class="bg-white/20 hover:bg-white/30 text-white px-4 py-1.5 rounded-full text-sm font-bold transition flex items-center gap-2 border border-white/40">
+                <i class="fa-solid fa-language"></i>
+                <span id="lang-btn">English</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-6 max-w-3xl">
+        
+        <!-- 1. DEFINITION SECTION -->
+        <section class="mb-8">
+            <div class="definition-box">
+                <h3 class="text-lg font-extrabold text-indigo-700 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-book"></i>
+                    <span id="def-title">Khái Niệm: Hàm (Function) là gì?</span>
+                </h3>
+                <p class="text-gray-700 text-sm leading-relaxed mb-4" id="def-desc">
+                    Trong lập trình, <b>Hàm (Function)</b> là một <b>tập hợp các câu lệnh</b> được nhóm lại với nhau để thực hiện một nhiệm vụ cụ thể.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                        <span class="text-sm text-gray-700"><b id="def-li1-title">Tính tái sử dụng:</b> <span id="def-li1-desc">Thay vì phải viết đi viết lại cùng một đoạn code nhiều lần, bạn chỉ cần định nghĩa nó 1 lần bên trong Hàm. Khi cần, bạn chỉ việc "gọi" tên Hàm đó ra sử dụng.</span></span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                        <span class="text-sm text-gray-700"><b id="def-li2-title">Giúp code gọn gàng:</b> <span id="def-li2-desc">Giống như việc bạn dạy cho robot một lệnh mới (ví dụ: lệnh "Dọn dẹp"). Bạn chỉ cần hướng dẫn cách dọn 1 lần, những lần sau chỉ cần hô "Dọn dẹp" là robot tự động làm theo thứ tự!</span></span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. INSTRUCTIONS FOR ALL -->
+        <section class="mb-8">
+            <h2 class="text-xl font-bold text-blue-800 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-gears"></i>
+                <span id="guide-header">Các bước chuẩn bị chung</span>
+            </h2>
+            <div class="guide-box">
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <span class="step-badge">1</span>
+                        <div>
+                            <p class="font-bold text-blue-900" id="step1-text">Tạo một khối Part</p>
+                            <p class="text-sm text-blue-700" id="step1-desc">Vào tab <b>Home</b>, nhấn chọn biểu tượng <b>Part</b> để tạo một khối gạch mới trong trò chơi.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start border-t border-blue-200 pt-3">
+                        <span class="step-badge">2</span>
+                        <div>
+                            <p class="font-bold text-blue-900" id="step2-text">Chèn Script vào Part</p>
+                            <p class="text-sm text-blue-700 flex items-center flex-wrap gap-1" id="step2-desc">
+                                Di chuyển chuột vào tên Part ở bảng Explorer, nhấn vào biểu tượng 
+                                <i class="fa-solid fa-circle-plus text-blue-600 text-lg"></i> 
+                                và tìm chọn <b>Script</b>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TRAPS LIST SECTION -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold text-orange-600 mb-4 flex items-center gap-2">
+                <span class="bg-orange-200 w-8 h-8 rounded-full flex items-center justify-center text-sm shadow-sm">3</span>
+                <span id="sec-extra-title">Danh sách Cạm Bẫy (Traps)</span>
+            </h2>
+            <p class="text-sm text-gray-600 mb-6" id="extra-desc">Chọn loại cạm bẫy bạn thích, nhấn Copy và dán vào Script vừa tạo nhé!</p>
+            
+            <div class="flex flex-col">
+                <div class="trap-card">
+                    <div class="bg-orange-700 px-4 py-3 flex justify-between items-center text-white">
+                        <span class="font-bold"><i class="fa-solid fa-anchor-lock mr-2"></i> 1. Sàn Nhà Sập (Trap_Fall)</span>
+                        <button onclick="copyCode('fall')" class="bg-white/20 px-3 py-1 rounded text-xs hover:bg-white/30 transition font-bold">Copy Code</button>
+                    </div>
+                    <div class="p-3 bg-[#1e1e1e]">
+                        <div class="code-container" id="code-block-fall"></div>
+                    </div>
+                </div>
+
+                <div class="trap-card">
+                    <div class="bg-blue-700 px-4 py-3 flex justify-between items-center text-white">
+                        <span class="font-bold"><i class="fa-solid fa-ghost mr-2"></i> 2. Sàn Tàng Hình (Trap_Invisible)</span>
+                        <button onclick="copyCode('disSimple')" class="bg-white/20 px-3 py-1 rounded text-xs hover:bg-white/30 transition font-bold">Copy Code</button>
+                    </div>
+                    <div class="p-3 bg-[#1e1e1e]">
+                        <div class="code-container" id="code-block-disSimple"></div>
+                    </div>
+                </div>
+
+                <div class="trap-card">
+                    <div class="bg-red-700 px-4 py-3 flex justify-between items-center text-white">
+                        <span class="font-bold"><i class="fa-solid fa-water mr-2"></i> 3. Khối Cá Mập (Shark_Part)</span>
+                        <button onclick="copyCode('shark')" class="bg-white/20 px-3 py-1 rounded text-xs hover:bg-white/30 transition font-bold">Copy Code</button>
+                    </div>
+                    <div class="p-3 bg-[#1e1e1e]">
+                        <div class="code-container" id="code-block-shark"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ADVANCED SECTION: NPC JUMP ONLY -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold text-purple-700 mb-4 flex items-center gap-2">
+                <span class="bg-purple-200 w-8 h-8 rounded-full flex items-center justify-center text-sm shadow-sm">4</span>
+                <span id="sec-npc-title">Mở Rộng: Tương Tác Với NPC</span>
+                <span class="advanced-badge">Advanced</span>
+            </h2>
+            <p class="text-sm text-gray-600 mb-6" id="npc-desc">Làm cho các nhân vật trong game biết phản ứng khi có người chạm vào!</p>
+            
+            <div class="flex flex-col gap-6">
+                <!-- NPC Jump -->
+                <div class="trap-card border-pink-200">
+                    <div class="bg-pink-800 px-4 py-3 flex justify-between items-center text-white">
+                        <span class="font-bold"><i class="fa-solid fa-bolt mr-2"></i> Trò Vui: NPC Giật Mình Nhảy Lên!</span>
+                        <button onclick="copyCode('npcJump')" class="bg-white/20 px-3 py-1 rounded text-xs hover:bg-white/30 transition font-bold">Copy Code</button>
+                    </div>
+                    <div class="p-4 bg-[#1e1e1e]">
+                        <div class="code-container" id="code-block-npcJump"></div>
+                    </div>
+                    <div class="p-4 bg-pink-50 text-xs text-pink-800 border-t border-pink-100">
+                        <p><b>Cách dùng:</b> Chèn một nhân vật (Rig) từ <b>Rig Builder</b>, sau đó tạo một <b>Script</b> bên trong nhân vật đó và dán đoạn mã này vào.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. MISSION SECTION -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold text-blue-600 mb-4 flex items-center gap-2">
+                <span class="bg-blue-200 w-8 h-8 rounded-full flex items-center justify-center text-sm shadow-sm">5</span>
+                <span id="sec2-title">Nhiệm vụ: Cầu Vượt Bẫy Sập (A → B)</span>
+            </h2>
+
+            <div class="bg-white p-6 rounded-xl shadow border-2 border-blue-100">
+                <p class="mb-4 text-sm italic text-gray-600" id="mission-context">Bối cảnh: Em thiết kế một cây cầu bắc qua vùng nước nguy hiểm từ điểm A đến điểm B. Trên cầu có bẫy sập, dưới nước có khối cá mập rình rập!</p>
+                <ul class="list-disc pl-6 text-gray-700 space-y-3" id="s2-env-list">
+                    <li>Dùng công cụ <b>Terrain Editor</b> để tạo một vùng nước (Water).</li>
+                    <li>Xây dựng một đường đi (cây cầu) gồm ít nhất <b>12 Part</b> bắc ngang qua mặt nước.</li>
+                    <li>Sử dụng <b>Trap_Fall</b> và <b>Trap_Invisible</b> trên cầu để làm chướng ngại vật.</li>
+                    <li>Tạo một Part thả dưới nước, đặt tên <b>Shark_Part</b> (nhớ chỉnh Anchored = true) và gắn mã Khối Cá Mập để nó truy đuổi những ai rơi xuống nước.</li>
+                    <li><b>Thử thách:</b> Đặt một NPC ở vạch đích, khi người chơi chạm vào để về đích, NPC sẽ "nhảy dựng lên" để chào đón!</li>
+                </ul>
+                <div class="bg-green-100 p-4 rounded-lg border border-green-300 mt-6 flex items-start gap-3">
+                    <i class="fa-solid fa-trophy text-green-600 text-2xl mt-0.5"></i>
+                    <div>
+                        <b class="text-green-800 text-lg" id="s2-success-title">✅ Hoàn Thành Khi:</b>
+                        <p class="text-green-700" id="s2-success-desc">Bạn vượt qua được chuỗi cạm bẫy của chính mình mà không rơi xuống vực.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-8 text-center text-gray-400 text-xs border-t border-gray-200 pt-4 pb-8" id="footer">
+            Giáo trình Lập Trình Roblox &copy; 2026
+        </footer>
+    </div>
+
+    <script>
+        const content = {
+            vi: {
+                nav_title: "Lập Trình Cạm Bẫy Roblox",
+                guide_header: "Các bước chuẩn bị chung",
+                step1_text: "Tạo một khối Part",
+                step1_desc: "Vào tab Home, nhấn chọn biểu tượng Part để tạo một khối gạch mới trong trò chơi.",
+                step2_text: "Chèn Script vào Part",
+                step2_desc: "Di chuyển chuột vào tên Part ở bảng Explorer, nhấn vào biểu tượng <i class='fa-solid fa-circle-plus text-blue-600 text-lg'></i> và tìm chọn Script.",
+                def_title: "Khái Niệm: Hàm (Function) là gì?",
+                def_desc: "Trong lập trình, <b>Hàm (Function)</b> là một <b>tập hợp các câu lệnh</b> được nhóm lại với nhau để thực hiện một nhiệm vụ cụ thể.",
+                def_li1_title: "Tính tái sử dụng:",
+                def_li1_desc: "Thay vì phải viết đi viết lại cùng một đoạn code nhiều lần, bạn chỉ cần định nghĩa nó 1 lần bên trong Hàm. Khi cần, bạn chỉ việc \"gọi\" tên Hàm đó ra sử dụng.",
+                def_li2_title: "Giúp code gọn gàng:",
+                def_li2_desc: "Giống như việc bạn dạy cho robot một lệnh mới (ví dụ: lệnh \"Dọn dẹp\"). Bạn chỉ cần hướng dẫn cách dọn 1 lần, những lần sau chỉ cần hô \"Dọn dẹp\" là robot tự động làm theo thứ tự!",
+                sec_extra_title: "Danh sách Cạm Bẫy (Traps)",
+                extra_desc: "Chọn loại cạm bẫy bạn thích, nhấn Copy và dán vào Script vừa tạo nhé!",
+                sec_npc_title: "Mở Rộng: Tương Tác Với NPC",
+                npc_desc: "Làm cho các nhân vật trong game biết phản ứng khi có người chạm vào!",
+                sec2_title: "Nhiệm vụ: Cầu Vượt Bẫy Sập (A → B)",
+                mission_context: "Bối cảnh: Em thiết kế một cây cầu bắc qua vùng nước nguy hiểm từ điểm A đến điểm B. Trên cầu có bẫy sập, dưới nước có khối cá mập rình rập!",
+                s2_success_title: "✅ Hoàn Thành Khi:",
+                s2_success_desc: "Bạn vượt qua được chuỗi cạm bẫy của chính mình mà không rơi xuống vực.",
+                footer: "Giáo trình Lập Trình Roblox &copy; 2026",
+                copy_done: "Đã chép!"
+            },
+            en: {
+                nav_title: "Roblox Trap Coding",
+                guide_header: "General Setup Steps",
+                step1_text: "Create a Part",
+                step1_desc: "Go to the Home tab and click the Part icon to create a new brick in your game.",
+                step2_text: "Insert Script into Part",
+                step2_desc: "Hover over the Part name in Explorer, click the <i class='fa-solid fa-circle-plus text-blue-600 text-lg'></i> icon, and select Script.",
+                def_title: "Concept: What is a Function?",
+                def_desc: "In programming, a <b>Function</b> is a <b>set of instructions</b> grouped together to perform a specific task.",
+                def_li1_title: "Reusability:",
+                def_li1_desc: "Instead of writing the same code repeatedly, you define it once. Then, you just \"call\" the function name whenever needed.",
+                def_li2_title: "Code Organization:",
+                def_li2_desc: "It's like teaching a robot a new command (e.g., \"Clean up\"). Teach it once, and then just say \"Clean up\" to trigger the steps!",
+                sec_extra_title: "List of Traps",
+                extra_desc: "Pick a trap you like, click Copy, and paste it into the Script you just created!",
+                sec_npc_title: "Expansion: NPC Interaction",
+                npc_desc: "Make characters in your game react when they are touched!",
+                sec2_title: "Mission: Bridge of Traps (A → B)",
+                mission_context: "Context: Design a bridge over dangerous waters from point A to point B. Beware of the traps on the bridge and the shark block in the water!",
+                s2_success_title: "✅ Mission Clear When:",
+                s2_success_desc: "You can navigate through your own trap sequence without falling.",
+                footer: "Roblox Coding Curriculum &copy; 2026",
+                copy_done: "Copied!"
+            }
+        };
+
+        const codeFALL = `<pre style="margin:0;"><span class="c-key">local function</span> <span class="c-func">Fall</span>()
+    <span class="c-key">task</span>.<span class="c-func">wait</span>(<span class="c-num">0.5</span>) <span class="c-com">-- Chờ nửa giây</span>
+    <span class="c-key">script</span>.Parent.Anchored = <span class="c-key">false</span> <span class="c-com">-- Rơi xuống</span>
+<span class="c-key">end</span>
+
+<span class="c-key">script</span>.Parent.Touched:<span class="c-func">Connect</span>(Fall)</pre>`;
+
+        const codeDIS_SIMPLE = `<pre style="margin:0;"><span class="c-key">local function</span> <span class="c-func">Disappear</span>()
+    <span class="c-com">-- Tàng hình và xuyên qua tức thì</span>
+    <span class="c-key">script</span>.Parent.Transparency = <span class="c-num">1</span>
+    <span class="c-key">script</span>.Parent.CanCollide = <span class="c-key">false</span>
+<span class="c-key">end</span>
+
+<span class="c-key">script</span>.Parent.Touched:<span class="c-func">Connect</span>(Disappear)</pre>`;
+
+        const codeSHARK = `<pre style="margin:0;"><span class="c-com">-- NHỚ CHỈNH PART THÀNH: Anchored = true</span>
+<span class="c-key">local</span> shark = <span class="c-key">script</span>.Parent
+<span class="c-key">local</span> speed = <span class="c-num">2</span> <span class="c-com">-- Tốc độ bơi</span>
+<span class="c-key">local</span> attackRange = <span class="c-num">100</span> <span class="c-com">-- Tầm nhìn của cá mập</span>
+
+<span class="c-key">while task</span>.<span class="c-func">wait</span>(<span class="c-num">0.1</span>) <span class="c-key">do</span>
+    <span class="c-key">local</span> nearestTarget = <span class="c-key">nil</span>
+    <span class="c-key">local</span> minDistance = attackRange
+
+    <span class="c-com">-- Quét tìm tất cả người chơi trong game</span>
+    <span class="c-key">for</span> _, player <span class="c-key">in pairs</span>(game.Players:<span class="c-func">GetPlayers</span>()) <span class="c-key">do</span>
+        <span class="c-key">local</span> char = player.Character
+        <span class="c-key">if</span> char <span class="c-key">and</span> char:<span class="c-func">FindFirstChild</span>(<span class="c-str">"HumanoidRootPart"</span>) <span class="c-key">then</span>
+            <span class="c-key">local</span> humanoid = char.Humanoid
+            
+            <span class="c-com">-- CHỈ tấn công khi nhân vật đang BƠI (dưới nước)</span>
+            <span class="c-key">if</span> humanoid:<span class="c-func">GetState</span>() == Enum.HumanoidStateType.Swimming <span class="c-key">then</span>
+                <span class="c-key">local</span> distance = (char.HumanoidRootPart.Position - shark.Position).Magnitude
+                <span class="c-key">if</span> distance < minDistance <span class="c-key">then</span>
+                    minDistance = distance
+                    nearestTarget = char
+                <span class="c-key">end</span>
+            <span class="c-key">end</span>
+        <span class="c-key">end</span>
+    <span class="c-key">end</span>
+
+    <span class="c-com">-- Nếu tìm thấy mục tiêu đang bơi</span>
+    <span class="c-key">if</span> nearestTarget <span class="c-key">then</span>
+        <span class="c-key">local</span> targetPos = nearestTarget.HumanoidRootPart.Position
+        
+        <span class="c-com">-- Bơi về phía người chơi</span>
+        shark.CFrame = CFrame.<span class="c-func">lookAt</span>(shark.Position, targetPos)
+        shark.Position = shark.Position + shark.CFrame.LookVector * speed
+        
+        <span class="c-com">-- Nếu bơi lại đủ gần thì cắn (trừ máu)</span>
+        <span class="c-key">if</span> (shark.Position - targetPos).Magnitude < <span class="c-num">5</span> <span class="c-key">then</span>
+            nearestTarget.Humanoid:<span class="c-func">TakeDamage</span>(<span class="c-num">10</span>)
+        <span class="c-key">end</span>
+    <span class="c-key">end</span>
+<span class="c-key">end</span></pre>`;
+
+        const codeNPC_JUMP = `<pre style="margin:0;"><span class="c-key">local</span> npc = <span class="c-key">script</span>.Parent
+<span class="c-key">local</span> human = npc:<span class="c-func">WaitForChild</span>(<span class="c-str">"Humanoid"</span>)
+<span class="c-key">local</span> rootPart = npc:<span class="c-func">WaitForChild</span>(<span class="c-str">"HumanoidRootPart"</span>)
+
+<span class="c-com">-- Hàm được gọi khi có người/vật chạm vào NPC</span>
+rootPart.Touched:<span class="c-func">Connect</span>(<span class="c-key">function</span>(hit)
+    <span class="c-com">-- Kiểm tra xem cái chạm vào có phải là người chơi không</span>
+    <span class="c-key">local</span> hitHumanoid = hit.Parent:<span class="c-func">FindFirstChild</span>(<span class="c-str">"Humanoid"</span>)
+    
+    <span class="c-key">if</span> hitHumanoid <span class="c-key">then</span>
+        <span class="c-com">-- Lệnh bắt NPC nhảy lên</span>
+        human.Jump = <span class="c-key">true</span>
+    <span class="c-key">end</span>
+<span class="c-key">end</span>)</pre>`;
+
+        let currentLang = 'vi';
+        
+        function updateCodes() {
+            document.getElementById('code-block-fall').innerHTML = codeFALL;
+            document.getElementById('code-block-disSimple').innerHTML = codeDIS_SIMPLE;
+            document.getElementById('code-block-shark').innerHTML = codeSHARK;
+            document.getElementById('code-block-npcJump').innerHTML = codeNPC_JUMP;
+        }
+
+        function toggleLang() {
+            currentLang = currentLang === 'vi' ? 'en' : 'vi';
+            const data = content[currentLang];
+            
+            // UI elements update
+            document.getElementById('nav-title').innerText = data.nav_title;
+            document.getElementById('guide-header').innerText = data.guide_header;
+            document.getElementById('step1-text').innerText = data.step1_text;
+            document.getElementById('step1-desc').innerHTML = data.step1_desc;
+            document.getElementById('step2-text').innerText = data.step2_text;
+            document.getElementById('step2-desc').innerHTML = data.step2_desc;
+            
+            document.getElementById('def-title').innerText = data.def_title;
+            document.getElementById('def-desc').innerHTML = data.def_desc;
+            document.getElementById('def-li1-title').innerText = data.def_li1_title;
+            document.getElementById('def-li1-desc').innerText = data.def_li1_desc;
+            document.getElementById('def-li2-title').innerText = data.def_li2_title;
+            document.getElementById('def-li2-desc').innerText = data.def_li2_desc;
+
+            document.getElementById('sec-extra-title').innerText = data.sec_extra_title;
+            document.getElementById('extra-desc').innerText = data.extra_desc;
+            
+            document.getElementById('sec-npc-title').innerText = data.sec_npc_title;
+            document.getElementById('npc-desc').innerText = data.npc_desc;
+
+            document.getElementById('sec2-title').innerText = data.sec2_title;
+            document.getElementById('mission-context').innerText = data.mission_context;
+            document.getElementById('s2-success-title').innerText = data.s2_success_title;
+            document.getElementById('s2-success-desc').innerText = data.s2_success_desc;
+            
+            document.getElementById('lang-btn').innerText = currentLang === 'vi' ? 'English' : 'Tiếng Việt';
+        }
+
+        function copyCode(type) {
+            let elId = '';
+            if(type === 'fall') elId = 'code-block-fall';
+            else if(type === 'disSimple') elId = 'code-block-disSimple';
+            else if(type === 'shark') elId = 'code-block-shark';
+            else if(type === 'npcJump') elId = 'code-block-npcJump';
+
+            const rawCode = document.getElementById(elId).innerText;
+            navigator.clipboard.writeText(rawCode).then(() => {
+                const event = window.event;
+                const btn = event.target;
+                const oldText = btn.innerText;
+                btn.innerText = content[currentLang].copy_done;
+                setTimeout(() => { btn.innerText = oldText; }, 2000);
+            });
+        }
+
+        window.onload = updateCodes;
+    </script>
+</body>
+</html>
